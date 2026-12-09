@@ -239,9 +239,9 @@ trait TemplateRule
 	 * @throws \Crafteus\Exceptions\InvalidTemplateDataException
 	 *         If the data does not comply with the rules.
 	 *
-	 * @return void
+	 * @return static
 	 */
-	public function compliantData(): void
+	public function compliantData(): static
 	{
 		$compliant = Helper::compliantArray(
 			rules: $this->getDataRule(),
@@ -255,6 +255,8 @@ trait TemplateRule
 				code: 4402
 			);
 		}
+
+		return $this;
 	}
 
 
@@ -282,7 +284,7 @@ trait TemplateRule
 		])->errorExists()) {
 			throw new TemplateValidationException(
 				$compliant->getErrors(),
-				"Please check the validity of the properties in the template class `"
+				"TemplateValidationException: Please check the validity of the properties in the template class `"
 					. get_class($this)
 					. "`.",
 				code: 4406

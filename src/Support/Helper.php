@@ -4,6 +4,7 @@ namespace Crafteus\Support;
 
 use Crafteus\Crafteus;
 use Crafteus\Support\CompliantArray;
+use Crafteus\Support\Tests\Mock;
 
 abstract class Helper
 {
@@ -623,5 +624,38 @@ abstract class Helper
 	public static function isUrl(string $value): bool
 	{
 		return filter_var($value, FILTER_VALIDATE_URL) !== false;
+	}
+
+	/**
+	 * Merge two or more associative arrays recursively.
+	 *
+	 * @param bool $concat_value If true, combines all recursive values.
+	 * @param mixed ...$arrays Variable list of arrays to recursively merge.
+	 *
+	 * @return array<mixed> An associative array of values resulted from merging the arguments together.
+	 *
+	 */
+	public static function arrayMergeRecursive(bool $concat_value, ...$arrays): array
+	{
+		if ($concat_value) return array_merge_recursive(...$arrays);
+
+		$result = array_shift($arrays);
+
+		foreach ($arrays as $arr) {
+			foreach ($arr as $key => $value) {
+				if (!array_key_exists($key, $result)) $result[$key] = $value;
+				elseif (is_array($result[$key]) && is_array($value)) {
+					$result[$key] = self::arrayMergeRecursive(
+						$concat_value,
+						$result[$key],
+						$value
+					);
+				} else {
+					$result[$key] = $value;
+				}
+			}
+		}
+
+		return $result;
 	}
 }

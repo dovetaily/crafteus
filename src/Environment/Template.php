@@ -149,7 +149,7 @@ class Template
 	/**
 	 * Current template data.
 	 *
-	 * @var array|null
+	 * @var array<string,mixed>|null
 	 */
 	protected ?array $current_data = null;
 
@@ -345,6 +345,16 @@ class Template
 	}
 
 	/**
+	 * Get the template's data
+	 *
+	 * @return array<string,mixed>
+	 */
+	public function getCurrentData(): array | null
+	{
+		return $this->current_data;
+	}
+
+	/**
 	 * Set the template's data
 	 *
 	 * @param array $data
@@ -377,7 +387,8 @@ class Template
 				$template_data = [];
 
 				if (is_array($data['__template'])) {
-					$template_data =  array_merge(
+					$template_data =  Helper::arrayMergeRecursive(
+						false,
 						$data['__template']['*']
 							?? [],
 						Helper::filterAndMergeByKey(
@@ -391,9 +402,7 @@ class Template
 
 				unset($data['__template']);
 
-				$data = false
-					? array_merge_recursive($data, $template_data)
-					: array_merge($data, $template_data);
+				$data = Helper::arrayMergeRecursive(false, $data, $template_data);
 			}
 
 			$this->setCurrentData($data);
@@ -490,11 +499,13 @@ class Template
 	 *
 	 * @param $data
 	 *
-	 * @return void
+	 * @return static
 	 */
-	protected function setUniqueStubConfigProperties(array $data): void
+	public function setUniqueStubConfigProperties(array $data): static
 	{
 		$this->unique_stub_config_properties = $data;
+
+		return $this;
 	}
 
 	/**

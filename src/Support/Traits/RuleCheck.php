@@ -2,6 +2,8 @@
 
 namespace Crafteus\Support\Traits;
 
+use Crafteus\Support\Helper;
+
 trait RuleCheck
 {
 
@@ -203,7 +205,6 @@ trait RuleCheck
 	 */
 	public function checkType(mixed $data, bool $data_exists = true): bool
 	{
-		if (!is_null($types = $this->getType()) && ($data_exists || ($this->getRequired() && !$data_exists))) {
 		if (($types = $this->getType()) !== null && ($data_exists || ($this->getRequired() && !$data_exists))) {
 
 			return self::checkTypes($data, is_string($types) ? [$types] : $types);
@@ -244,12 +245,17 @@ trait RuleCheck
 	{
 		if ($data_exists || ($this->getRequired() && !$data_exists)) {
 			if (!$this->getEmpty() && !$data_exists) {
-				return false;
+				return true;
 			} else if (!$this->getEmpty()) {
 				if (is_callable($empty_value = $this->getEmpty())) {
 					return $empty_value($data)
 						? true
 						: false;
+				} elseif (
+					$data === null &&
+					in_array('null', $this->getType())
+				) {
+					return false;
 				} else {
 					$empty_values = [
 						'',
@@ -257,18 +263,18 @@ trait RuleCheck
 						fn($v) => is_array($v) && empty($v)
 					];
 
-					$check = true;
+					$check = false;
 
 					foreach ($empty_values as $empty_value) {
 						if (is_callable($empty_value)) {
 							$res = $empty_value($data);
 
 							if ($res) {
-								$check = false;
+								$check = true;
 								break;
 							}
 						} else if ($data === $empty_value) {
-							$check = false;
+							$check = true;
 							break;
 						}
 					}
@@ -277,7 +283,7 @@ trait RuleCheck
 				}
 			}
 		}
-		return true;
+		return false;
 	}
 
 	/**
@@ -290,7 +296,7 @@ trait RuleCheck
 	 */
 	public function initCheckEmpty(mixed $data, bool $data_exists = true): void
 	{
-		if (!$this->checkEmpty($data, $data_exists)) {
+		if ($this->checkEmpty($data, $data_exists)) {
 			$this->addError('empty', $this->formatMessage('empty'));
 		}
 	}

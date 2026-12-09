@@ -12,6 +12,11 @@ class CompliantArray
 
 	public array $rules = [];
 
+	/**
+	 * @var array<string,\Crafteus\Support\Rule>
+	 */
+	private array $rulesInstances = [];
+
 	public array|\Closure $default_data;
 
 	public array $data;
@@ -52,9 +57,11 @@ class CompliantArray
 				unset($value['keys']);
 			}
 
-			$rule = new Rule(...['name' => $key, ...$value, 'message' => $message ?? []]);
+			$rule = $this->rulesInstances[$key]
+				?? new Rule(...['name' => $key, ...$value, 'message' => $message ?? []]);
 
-			$this->rules[$key] = $rule;
+			if (!array_key_exists($key, $this->rulesInstances))
+				$this->rulesInstances[$key] = $rule;
 
 			$data_exist = array_key_exists($key, $data);
 
@@ -108,5 +115,26 @@ class CompliantArray
 		}
 
 		return array_merge($default_data, $this->data);
+	}
+
+	/**
+	 * Retrieves and clears all accumulated errors for this rule.
+	 *
+	 * @return array<string|\Stringable>
+	 */
+	public function flushErrors(): array
+	{
+		$errors = $this->getErrors();
+
+		if (count($this->rulesInstances) > 0) {
+			array_map(
+				fn($rule) => $rule->flushErrors(),
+				$this->rulesInstances
+			);
+		}
+
+		$this->setErrors([]);
+
+		return $errors;
 	}
 }

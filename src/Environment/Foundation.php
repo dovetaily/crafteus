@@ -155,7 +155,7 @@ class Foundation
 	{
 		$this->ecosystem_is_clean = false;
 
-		$this->cleanTemplateEcosystem();
+		$this->cleanEcosystemTemplates();
 
 		if (method_exists(
 			$eco = $this->ecosystemInstance(),
@@ -195,7 +195,7 @@ class Foundation
 	 * @throws \Crafteus\Exceptions\TemplateNotRecognizedException
 	 *         If a template is unknown in the ecosystem (code 4200).
 	 */
-	public function cleanTemplateEcosystem(): void
+	public function cleanEcosystemTemplates(): void
 	{
 		$this->ecosystemInstance()->cleanTemplates();
 	}

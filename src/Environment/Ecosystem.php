@@ -66,7 +66,7 @@ use Crafteus\Support\Helper;
  *
  * @method void afterFoundationSet(\Crafteus\Environment\Foundation<static> $foundation) Executes after the foundation has been set.
  * @method void afterFoundationCleanEcosystem(\Crafteus\Environment\Foundation<static> $foundation) Executes actions after the foundation has cleaned (reviewed and fixed) all ecosystem templates.
- * @method void afterFoundationCleanTemplateEcosystem(\Crafteus\Environment\Template<static> $template, static $ecosystem) Executes actions after the foundation has cleaned (reviewed and fixed) ecosystem template.
+ * @method void afterCleanTemplate(\Crafteus\Environment\Template<static> $template) Executes actions after the foundation has cleaned (reviewed and fixed) ecosystem template.
  */
 abstract class Ecosystem
 {
@@ -192,14 +192,18 @@ abstract class Ecosystem
 	 *        Forces the initialization of the data
 	 *        if it is true.
 	 *
-	 * @return void
+	 * @return bool
 	 */
-	protected function initData(bool $force = false): void
+	protected function initData(bool $force = false): bool
 	{
 		$foundation = $this->getFoundation();
 
 		if ($foundation && ($this->current_data === null || $force)) {
 			$this->setCurrentData($foundation->getData());
+			return true;
+		}
+
+		return false;
 	}
 
 	/**
@@ -613,7 +617,7 @@ abstract class Ecosystem
 
 			throw new TemplateValidationException(
 				$compliant->getErrors(),
-				$error_message ?? "Error from the `" . static::class . "` ecosystem class, please check that the keys sent to the `template` method are valid or the configurations add in addition to `Crafteus::make`.",
+				$error_message ?? "TemplateValidationException: Error from the `" . static::class . "` ecosystem class, please check that the keys sent to the `template` method are valid or the configurations add in addition to `Crafteus::make`.",
 				code: 4305
 			);
 		}
@@ -692,8 +696,8 @@ abstract class Ecosystem
 				);
 			}
 
-			if (method_exists($this, 'afterFoundationCleanTemplateEcosystem')) {
-				$this->afterFoundationCleanTemplateEcosystem(...[$template_instance, $this]);
+			if (method_exists($this, 'afterCleanTemplate')) {
+				$this->afterCleanTemplate($template_instance);
 			}
 
 			if ($this->shouldInitializeStubContent())

@@ -154,7 +154,7 @@ class Stub extends SplFileInfo
 	/**
 	 * Stores errors encountered during stub processing.
 	 *
-	 * @var array
+	 * @var array<\Throwable|string>
 	 */
 	private array $errors = [];
 
@@ -1090,7 +1090,7 @@ class Stub extends SplFileInfo
 	/**
 	 * Retrieves the list of errors.
 	 *
-	 * @return array
+	 * @return array<\Throwable|string>
 	 */
 	public function getErrors(): array
 	{
