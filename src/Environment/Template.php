@@ -368,7 +368,7 @@ class Template
 	 */
 	protected function initData(bool $force = false): static
 	{
-		if (is_null($this->current_data) || $force) {
+		if ($this->current_data === null || $force) {
 
 			$data = [...($this->getEcosystem()?->getData() ?? [])];
 
@@ -531,7 +531,7 @@ class Template
 	): mixed {
 		$result = !is_array($data) ? [$data] : $data;
 
-		return !is_null($key)
+		return $key !== null
 			? (array_key_exists($key, $result)
 				? (!$authorize_array && is_array($result[$key])
 					? $default_value

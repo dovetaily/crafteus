@@ -232,7 +232,7 @@ class Foundation
 		$this->cleanClassEcosystem();
 
 
-		if (is_null($this->ecosystem_instance)) {
+		if ($this->ecosystem_instance === null) {
 
 			$c = $this->ecosystem;
 

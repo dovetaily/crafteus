@@ -204,6 +204,7 @@ trait RuleCheck
 	public function checkType(mixed $data, bool $data_exists = true): bool
 	{
 		if (!is_null($types = $this->getType()) && ($data_exists || ($this->getRequired() && !$data_exists))) {
+		if (($types = $this->getType()) !== null && ($data_exists || ($this->getRequired() && !$data_exists))) {
 
 			return self::checkTypes($data, is_string($types) ? [$types] : $types);
 

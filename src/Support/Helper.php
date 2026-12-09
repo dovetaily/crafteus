@@ -292,7 +292,7 @@ abstract class Helper
 		foreach ($matches as $match) {
 			$key = $match[1];
 
-			if (!is_null($change_key)) {
+			if ($change_key !== null) {
 				$key = $change_key($key);
 			}
 
@@ -353,7 +353,7 @@ abstract class Helper
 				$k = $key;
 			}
 
-			if (!is_null($k) && !is_null($ensure_value)) {
+			if ($k !== null && $ensure_value !== null) {
 				$result[$k] = $ensure_value(...[
 					$tab,
 					$k,
@@ -426,7 +426,7 @@ abstract class Helper
 					$matches
 				);
 
-				if (!is_null($kk = $matches[1] ?? null)) {
+				if (($kk = $matches[1] ?? null) !== null) {
 					$current_data = $data[$kk] ?? null;
 
 					if (array_key_exists($kk, $data) && is_array($current_data)) {

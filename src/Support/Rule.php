@@ -145,7 +145,7 @@ class Rule
 	{
 		$replace_values = [':name' => $this->name, ...$replace_values];
 
-		if (is_null($message) && isset($this->message[$key])) {
+		if ($message === null && isset($this->message[$key])) {
 			$message = $this->message[$key];
 		}
 

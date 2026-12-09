@@ -53,7 +53,7 @@ trait RuleOverload
 	 */
 	public function setType(array|string|null $type): void
 	{
-		if (!is_null($type)) {
+		if ($type !== null) {
 			$this->type = [];
 			$types = is_array($type)
 				? $type
@@ -123,7 +123,7 @@ trait RuleOverload
 	 */
 	public function setVerify(array|string|\Closure|null $verify): void
 	{
-		if (!is_null($verify)) {
+		if ($verify !== null) {
 			$this->verify = is_array($verify)
 				? $verify
 				: (is_string($verify)

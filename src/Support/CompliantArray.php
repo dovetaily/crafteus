@@ -62,7 +62,7 @@ class CompliantArray
 
 			$rule->check($current_data, $data_exist, null, $key);
 
-			$key_error = (!is_null($prefix) ? $prefix . '.' : '') . $key;
+			$key_error = ($prefix !== null ? $prefix . '.' : '') . $key;
 
 			if ($rule->errorExists()) {
 				$this->addError($rule->getErrors(), $key_error);

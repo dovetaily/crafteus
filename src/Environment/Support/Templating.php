@@ -194,7 +194,7 @@ class Templating
 	 */
 	public function run(): void
 	{
-		if (!is_null($this->getHolders())) {
+		if ($this->getHolders() !== null) {
 			$this->setCurrentContent(
 				Templating::__replacer(
 					$this->getHolders()

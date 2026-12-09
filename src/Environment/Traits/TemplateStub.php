@@ -60,7 +60,7 @@ trait TemplateStub
 	 */
 	public function initStubs(bool $generate_stub_content = true, bool $force = false): static
 	{
-		if (is_null($this->stubs) || $force) {
+		if ($this->stubs === null || $force) {
 
 			$this->stubs = [];
 
@@ -106,7 +106,7 @@ trait TemplateStub
 				);
 
 
-				if (is_null($stub)) {
+				if ($stub === null) {
 					throw new StubAlreadyExistsException(
 						$key,
 						$this->getTemplateName(),
@@ -174,7 +174,7 @@ trait TemplateStub
 		string|int|null $key = null
 	): ?Stub {
 
-		if (is_null($key) || !isset($this->stubs[$key])) {
+		if ($key === null || !isset($this->stubs[$key])) {
 			$stub = new Stub(
 				stub: Helper::looksLikePath($stub_file)
 					? Helper::normalizePath($stub_file)
@@ -184,10 +184,10 @@ trait TemplateStub
 				extension: $extension,
 				template: $this,
 				generate: $generate,
-				key_id: is_null($key) ? count($this->stubs) : $key
+				key_id: $key === null ? count($this->stubs) : $key
 			);
 
-			if (!is_null($key)) $this->stubs[$key] = $stub;
+			if ($key !== null) $this->stubs[$key] = $stub;
 			else $this->stubs[] = $stub;
 
 			return $stub;
@@ -271,7 +271,7 @@ trait TemplateStub
 		}
 
 		if (
-			!is_null($stub) &&
+			$stub !== null &&
 			$stub->generateFile((bool) $this?->getEcosystem()?->replace_exist_file)
 		) {
 			if ($generate_stub_content) $this->applyStubContent($stub);
@@ -337,7 +337,7 @@ trait TemplateStub
 			try {
 				$file_generated = $this->generateStubFile(
 					stub: $stub,
-					generate_stub_content: is_null($generate_stub_content)
+					generate_stub_content: $generate_stub_content === null
 						? $verif
 						: $generate_stub_content
 				);
@@ -357,7 +357,7 @@ trait TemplateStub
 					. "\n    "
 					. str_replace("\n", "\n    ", $th->getTraceAsString())
 					. (
-						!is_null($prev = $th->getPrevious())
+						($prev = $th->getPrevious()) !== null
 						? (
 							Helper::redText("\n    > ")
 							. Helper::redText($prev->getMessage())

@@ -178,7 +178,7 @@ abstract class Ecosystem
 	 */
 	public function getData(): array
 	{
-		if (is_null($this->current_data))
+		if ($this->current_data === null)
 			$this->initData();
 
 		return $this->current_data ?? [];
@@ -198,7 +198,7 @@ abstract class Ecosystem
 	{
 		$foundation = $this->getFoundation();
 
-		if ($foundation && (is_null($this->current_data) || $force))
+		if ($foundation && ($this->current_data === null || $force)) {
 			$this->setCurrentData($foundation->getData());
 	}
 

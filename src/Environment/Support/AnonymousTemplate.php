@@ -132,7 +132,7 @@ class AnonymousTemplate extends Template
 	{
 		$foundation_name = $this->getFoundationName();
 
-		return is_null($this->transform_basename)
+		return $this->transform_basename === null
 			? [$foundation_name]
 			: ($this->transform_basename)($key_path, $this);
 	}

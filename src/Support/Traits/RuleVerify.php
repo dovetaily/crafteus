@@ -114,7 +114,7 @@ trait RuleVerify
 	{
 		if ($data_exists || ($this->getRequired() && !$data_exists)) {
 
-			if (!is_null($verify_values = $this->getVerify())) {
+			if (($verify_values = $this->getVerify()) !== null) {
 
 				$check = ['state' => true, 'errors' => []];
 

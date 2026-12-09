@@ -51,7 +51,21 @@ trait Errors
 	 */
 	protected function addError(mixed $error, string|int|null $key = null): void
 	{
-		if ($key) $this->errors[$key] = $error;
+		if ($key !== null) $this->errors[$key] = $error;
 		else $this->errors[] = $error;
+	}
+
+	/**
+	 * Retrieves and clears all accumulated errors for this rule.
+	 *
+	 * @return array<string|\Stringable>
+	 */
+	public function flushErrors(): array
+	{
+		$errors = $this->getErrors();
+
+		$this->setErrors([]);
+
+		return $errors;
 	}
 }
