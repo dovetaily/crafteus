@@ -76,7 +76,7 @@ final class FoundationTest extends TestCase
 
 		$this->assertNull($foundation->getEcosystemInstance());
 
-		$foundation->cleanTemplateEcosystem();
+		$foundation->cleanEcosystemTemplates();
 
 		$this->assertInstanceOf(Ecosystem::class, $foundation->getEcosystemInstance());
 

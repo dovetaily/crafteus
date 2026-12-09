@@ -128,22 +128,23 @@ final class TemplateTest extends TestCase
 		$this->assertEquals([], $this->template->getData());
 
 		$data = [
-			'1',
+			'1', /* 0 => '1' */
 			'key' => 'a',
 			"__template" => [
 				'*' => [
-					'2*'
+					'2*', /* 0 => '2*' */
+					"op", /* 1 => "op" */
 				],
 				'repository,model' => [
-					'3,',
+					'3,', /* 0 => '3,' */
 					'key' => '99',
 				],
 				'model' => [
-					"4m",
+					"4m", /* 0 => "4m" */
 					'key' => '00',
 				],
 				'repository' => [
-					"4r",
+					"4r", /* 0 => "4r" */
 				],
 				'seeder' => [
 					'key' => [
@@ -155,9 +156,9 @@ final class TemplateTest extends TestCase
 			],
 		];
 
-		$data_model = ['1', '2*', '3,', '4m', 'key' => '00'];
+		$data_model = ['4m', "op", 'key' => '00'];
 
-		$data_repo = ['1', '2*', '3,', '4r', 'key' => '99'];
+		$data_repo = ['4r', "op", 'key' => '99'];
 
 		$ecosystem = MockEcosystem::make([
 			'user' => [

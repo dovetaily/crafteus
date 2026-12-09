@@ -240,7 +240,7 @@ final class EcosystemTest extends TestCase
 		MockEcosystem::$_template_config = $this->getMockAppArgs()['template_config']();
 
 		$ecosystem = new class extends MockEcosystem {
-			public function afterFoundationCleanTemplateEcosystem(): void
+			public function afterCleanTemplate(): void
 			{
 				unset(static::$_template_config['repository']);
 			}
