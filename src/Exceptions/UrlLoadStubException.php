@@ -11,7 +11,7 @@ class UrlLoadStubException extends BaseException
 		\Throwable|null $previous = null
 	) {
 		parent::__construct(
-			$message ?? "Unable to retrieve stub resource from URL `{$this->url}`."
+			$message ?? "UrlLoadStubException: Unable to retrieve stub resource from URL `{$this->url}`."
 				. ($previous
 					? "\n" . $previous->getMessage()
 					: ''

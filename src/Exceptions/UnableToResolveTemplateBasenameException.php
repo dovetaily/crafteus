@@ -9,7 +9,7 @@ class UnableToResolveTemplateBasenameException extends BaseException
 		int $code = 4007,
 		\Throwable|null $previous = null
 	) {
-		$message = "Unable to resolve the basename for template "
+		$message = "UnableToResolveTemplateBasenameException: Unable to resolve the basename for template "
 			. $template_name
 			. ": either a foundation name or a basename transformation closure must be defined.";
 

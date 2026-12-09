@@ -12,7 +12,7 @@ class InvalidStubDefinitionException extends BaseException
 		\Throwable|null $previous = null
 	) {
 		parent::__construct(
-			$message ?? "The Stub for path key '{$key_path}' in template '{$template_name}' must define at least a basename or an extension.\n" . (!is_null($previous)
+			$message ?? "InvalidStubDefinitionException: The Stub for path key '{$key_path}' in template '{$template_name}' must define at least a basename or an extension.\n" . ($previous !== null
 				? $previous->getMessage()
 				: ""
 			),

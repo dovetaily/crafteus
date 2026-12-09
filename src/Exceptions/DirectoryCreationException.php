@@ -13,7 +13,7 @@ class DirectoryCreationException extends BaseException
 		\Throwable|null $previous = null
 	) {
 		parent::__construct(
-			$message ?? "An error occurred while creating the directory "
+			$message ?? "DirectoryCreationException: An error occurred while creating the directory "
 				. Helper::redText('"' . $directory . '"', true)
 				. ". Please check if write permissions are granted and if the directory name is valid.",
 			$code,

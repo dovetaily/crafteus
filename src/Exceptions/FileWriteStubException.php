@@ -11,7 +11,7 @@ class FileWriteStubException extends BaseException
 		\Throwable|null $previous = null
 	) {
 		parent::__construct(
-			$message ?? "Unable to write stub file `{$this->file_path}`.",
+			$message ?? "FileWriteStubException: Unable to write stub file `{$this->file_path}`.",
 			$code,
 			$previous
 		);

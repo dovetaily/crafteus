@@ -12,7 +12,7 @@ class StubAlreadyExistsException extends BaseException
 		\Throwable|null $previous = null
 	) {
 		parent::__construct(
-			$message ?? "The Stub for path key \"$key_path\" is already exists in template `$template_name` !",
+			$message ?? "StubAlreadyExistsException: The Stub for path key \"$key_path\" is already exists in template `$template_name` !",
 			$code,
 			$previous
 		);

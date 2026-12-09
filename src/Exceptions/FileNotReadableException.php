@@ -10,6 +10,6 @@ class FileNotReadableException extends BaseException
 		int $code = 9000,
 		\Throwable|null $previous = null
 	) {
-		parent::__construct($message ?? "The file `$file` already exists, but read permissions are not granted.", $code, $previous);
+		parent::__construct($message ?? "FileNotReadableException: The file `$file` already exists, but read permissions are not granted.", $code, $previous);
 	}
 }

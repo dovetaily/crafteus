@@ -12,6 +12,6 @@ class FileDeletionException extends BaseException
 		int $code = 9002,
 		\Throwable|null $previous = null
 	) {
-		parent::__construct($message ?? "Failed to delete the file '$file'.", $code, $previous);
+		parent::__construct($message ?? "FileDeletionException: Failed to delete the file '$file'.", $code, $previous);
 	}
 }

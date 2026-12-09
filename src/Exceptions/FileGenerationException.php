@@ -13,6 +13,6 @@ class FileGenerationException extends BaseException
 		int $code = 5002,
 		\Throwable|null $previous = null
 	) {
-		parent::__construct($message ?? "An error occurred with the file `$file`. Please check the file name and your access permissions for the file or its parent directory `$directory`.", $code, $previous);
+		parent::__construct($message ?? "FileGenerationException: An error occurred with the file `$file`. Please check the file name and your access permissions for the file or its parent directory `$directory`.", $code, $previous);
 	}
 }

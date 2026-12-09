@@ -11,7 +11,7 @@ class PhpStubException extends BaseException
 		\Throwable|null $previous = null
 	) {
 		parent::__construct(
-			$message ?? "An error occurred in the PHP stub file $origin_stub. Check its syntax and execution.",
+			$message ?? "PhpStubException: An error occurred in the PHP stub file $origin_stub. Check its syntax and execution.",
 			$code,
 			$previous
 		);

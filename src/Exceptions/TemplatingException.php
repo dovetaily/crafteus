@@ -15,9 +15,9 @@ class TemplatingException extends BaseException
 		\Throwable|null $previous = null
 	) {
 		parent::__construct(
-			$message ?? "Stub Error: An error occurred while templating the {$template_name} template. Template class: {$template_class}. Stub path key: "
+			$message ?? "TemplatingException: An error occurred while templating the `{$template_name}` template. Template class: `{$template_class}`. Stub path key: `"
 				. $path_key
-				. "."
+				. "`."
 				. ($templating_class
 					? "Templating Class: {$templating_class}"
 					: ""),

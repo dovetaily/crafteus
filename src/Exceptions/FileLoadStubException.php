@@ -11,7 +11,7 @@ class FileLoadStubException extends BaseException
 		\Throwable|null $previous = null
 	) {
 		parent::__construct(
-			$message ?? "Unable to load stub file `{$this->file_path}`."
+			$message ?? "FileLoadStubException: Unable to load stub file `{$this->file_path}`."
 				. ($previous
 					? "\n" . $previous->getMessage()
 					: ''

@@ -9,7 +9,7 @@ class TemplateValidationException extends BaseException
 
 	public function __construct(
 		array $validation_errors,
-		string|null $message = null,
+		string $message,
 		int $code = 4005,
 		\Throwable|null $previous = null
 	) {

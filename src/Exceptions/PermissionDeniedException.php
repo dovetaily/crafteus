@@ -11,7 +11,7 @@ class PermissionDeniedException extends BaseException
 		\Throwable|null $previous = null
 	) {
 		parent::__construct(
-			$message ?? "Permission denied for read access on the stub file `$stub_file`.",
+			$message ?? "PermissionDeniedException: Permission denied for read access on the stub file `$stub_file`.",
 			$code,
 			$previous
 		);

@@ -12,7 +12,7 @@ class TemplateConfigException extends BaseException
 		\Throwable|null $previous = null
 	) {
 		$message = "Error in class `$class`: The key `$key` is invalid for template `$template`."
-			. (!is_null($previous)
+			. ($previous !== null
 				? " Details: " . $previous->getMessage()
 				: ''
 			);
